@@ -1,0 +1,23 @@
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Backend (H2 local database)
+Backend_MuseuHardware/data/
+*.mv.db
+*.trace.db
+
+# Frontend (dependencias e builds)
+**/node_modules/
+**/dist/
+**/dist-ssr/
+.vite/
+.next/
+out/
