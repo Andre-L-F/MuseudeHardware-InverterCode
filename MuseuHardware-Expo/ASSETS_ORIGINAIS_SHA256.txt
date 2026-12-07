@@ -1,0 +1,7 @@
+As imagens abaixo são cópias byte a byte dos arquivos enviados em imagens.zip.
+O nome digital.jpg corresponde ao arquivo original bgexec_3myr61yf049b9tn4zjc720t6zv.jpg.
+890445eb0a484fcbec526d1d51deb339c94760968ed6f1170276d388a88960a4  assets/images/digital.jpg
+a43a7fccab02c82007b039bd5f5e2fea85491f82411bbcefa4703d8203b43d67  assets/images/expansao.jpg
+4af2b81ca723dbea846794f418ac2888b8762cf3f1f4f2211ebb93ca6e4a595c  assets/images/fundacao.jpg
+b1f0da2736dbfe9fb6fd0becf108261696c343631cde005d68daf0bbd1c82c3a  assets/images/internet.jpg
+4a9749d10718519c1e37fcbf77889a80f25f979c51fe399f00eeb6af76b86257  assets/images/primordios.jpg
