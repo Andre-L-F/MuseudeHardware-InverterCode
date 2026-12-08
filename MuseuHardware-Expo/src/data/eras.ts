@@ -15,7 +15,13 @@ export const eras: Era[] = [
     tagline: 'A mecanização transforma cálculos e comunicações.',
     description:
       'Dos instrumentos de cálculo às máquinas mecânicas e eletromecânicas, esta era reúne os fundamentos que abriram caminho para os primeiros computadores. A mecanização do processamento de dados mostrou que tarefas repetitivas poderiam ser realizadas com mais velocidade e regularidade.',
-    accent: '#D9A45B',
+    brazilContext:
+      'No Censo de 1920, o Brasil usou máquinas Hollerith para tabular cartões perfurados. A mecanização acelerou a apuração de dados populacionais, agrícolas e industriais décadas antes dos computadores eletrônicos.',
+    brazilSource: {
+      label: 'IBGE · História das máquinas de processamento de dados',
+      url: 'https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv42899.pdf',
+    },
+    accent: '#8B5CF6',
     exhibit: {
       name: 'Máquina Enigma',
       year: 'C. 1930',
@@ -50,14 +56,20 @@ export const eras: Era[] = [
   },
   {
     id: 'fundacao',
-    title: 'Transistores e Eletrônica',
-    shortTitle: 'Transistores',
-    period: '1947 – 1970',
-    periodRange: '1947 a 1970',
+    title: 'Fundação da Computação Moderna',
+    shortTitle: 'Fundação',
+    period: '1950 – 1970',
+    periodRange: '1950 a 1970',
     tagline: 'A eletrônica de estado sólido abre caminho para máquinas menores.',
     description:
       'A descoberta do transistor de contato pontual nos Bell Labs, em 1947, abriu caminho para componentes menores e mais eficientes do que as válvulas. O avanço dos transistores de junção e de silício impulsionou a eletrônica e preparou o terreno para computadores mais compactos.',
-    accent: '#C78A4B',
+    brazilContext:
+      'Em 1961, estudantes do ITA construíram o Zezinho, um computador didático feito com transistores discretos. Mesmo sem uso prático como computador, o projeto ajudou a formar conhecimento local em hardware.',
+    brazilSource: {
+      label: 'Pesquisa FAPESP · O legado do Patinho Feio',
+      url: 'https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/',
+    },
+    accent: '#8B5CF6',
     exhibit: {
       name: 'A evolução do transistor',
       year: '1947+',
@@ -99,7 +111,13 @@ export const eras: Era[] = [
     tagline: 'O computador pessoal entra nas casas, escolas e negócios.',
     description:
       'Os microprocessadores ajudaram a tornar os computadores menores e mais acessíveis. Modelos como o Apple II ampliaram o uso da computação em casa, na educação e em pequenos negócios, preparando o terreno para a popularização do computador pessoal.',
-    accent: '#D9B65C',
+    brazilContext:
+      'A Poli-USP concluiu o Patinho Feio em 1972; depois, o projeto G-10, concluído em 1975, aproximou a pesquisa universitária da computação operacional. São marcos da construção de hardware no país.',
+    brazilSource: {
+      label: 'FDTE · Origens do Patinho Feio e do G-10',
+      url: 'https://www.fdte.org.br/fdte/origens/',
+    },
+    accent: '#8B5CF6',
     exhibit: {
       name: 'Apple II',
       year: '1977',
@@ -141,7 +159,13 @@ export const eras: Era[] = [
     tagline: 'O computador e a rede passam a caber no bolso.',
     description:
       'A convergência entre computação pessoal e redes móveis levou comunicação, navegação, música e software para um dispositivo de bolso. O iPhone tornou essa mudança visível ao combinar funções de telefone, tocador de música e acesso à internet em uma tela multitoque; depois, smartphones e aplicativos ampliaram o acesso cotidiano a serviços digitais.',
-    accent: '#54BCEB',
+    brazilContext:
+      'A internet chegou ao Brasil pela comunidade acadêmica no fim dos anos 1980. Em 1995, começou a abertura do acesso comercial, ampliando a conexão para além das universidades e centros de pesquisa.',
+    brazilSource: {
+      label: 'SERPRO · A abertura da internet comercial no Brasil',
+      url: 'https://www.serpro.gov.br/menu/noticias/noticias-antigas/internet-mudou-o-cotidiano-do-mundo',
+    },
+    accent: '#8B5CF6',
     exhibit: {
       name: 'iPhone (1ª geração)',
       year: '2007',
@@ -183,7 +207,13 @@ export const eras: Era[] = [
     tagline: 'O processamento paralelo impulsiona novas possibilidades.',
     description:
       'A computação contemporânea depende de processadores multicore, GPUs, aceleradores especializados, memória de alta largura de banda e infraestrutura em nuvem. Esses componentes sustentam aplicações móveis, serviços digitais e sistemas modernos de inteligência artificial.',
-    accent: '#B58BFA',
+    brazilContext:
+      'Desde 2015, o LNCC abriga o Santos Dumont, o primeiro supercomputador petascale instalado no Brasil. A plataforma apoia pesquisas científicas e mostra a importância da infraestrutura nacional de alto desempenho.',
+    brazilSource: {
+      label: 'LNCC · Supercomputador Santos Dumont',
+      url: 'https://www.gov.br/lncc/pt-br/supercomputador-santos-dumont',
+    },
+    accent: '#8B5CF6',
     exhibit: {
       name: 'NVIDIA H100',
       year: '2022',
@@ -195,9 +225,7 @@ export const eras: Era[] = [
         'A H100 utiliza memória de alta largura de banda e recursos voltados a computação acelerada.',
         'Aceleradores como esse são utilizados em servidores e clusters para cargas de trabalho de IA e computação científica.',
       ],
-      image: {
-        uri: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_001.png/1280px-NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_001.png',
-      },
+      image: require('../../assets/artefatos/nvidia-h100.png'),
       imageAlt: 'Aceleradora NVIDIA H100 baseada na arquitetura Hopper.',
       imageCredit: {
         creator: '极客湾Geekerwan',
@@ -206,6 +234,12 @@ export const eras: Era[] = [
         license: 'CC BY 3.0',
         licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
       },
+      historicalSources: [
+        {
+          label: 'NVIDIA · GPU H100 para data centers',
+          url: 'https://www.nvidia.com/en-us/data-center/h100/',
+        },
+      ],
     },
   },
 ];

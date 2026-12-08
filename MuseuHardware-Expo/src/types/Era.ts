@@ -1,4 +1,4 @@
-import type { ImageSourcePropType } from 'react-native';
+import type { ImageSource } from 'expo-image';
 
 export interface ExhibitImageCredit {
   creator: string;
@@ -19,7 +19,7 @@ export interface Exhibit {
   category: string;
   description: string;
   facts: string[];
-  image: ImageSourcePropType;
+  image: ImageSource | number | string;
   imageAlt: string;
   imageCredit: ExhibitImageCredit;
   historicalSources?: ExhibitHistoricalSource[];
@@ -33,6 +33,8 @@ export interface Era {
   periodRange: string;
   tagline: string;
   description: string;
+  brazilContext: string;
+  brazilSource: ExhibitHistoricalSource;
   accent: string;
   exhibit: Exhibit;
 }

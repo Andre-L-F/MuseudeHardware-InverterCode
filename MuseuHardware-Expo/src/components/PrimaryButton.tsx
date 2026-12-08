@@ -1,4 +1,7 @@
-import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { AppText as Text } from './AppText';
+import { monoFontFamily } from '../theme/typography';
+import { colors } from '../theme/colors';
 
 interface PrimaryButtonProps {
   label: string;
@@ -23,10 +26,10 @@ const styles = StyleSheet.create({
   button: {
     minHeight: 56,
     paddingHorizontal: 24,
-    borderRadius: 12,
+    borderRadius: 2,
     borderWidth: 1,
-    borderColor: 'rgba(220, 233, 255, 0.62)',
-    backgroundColor: 'rgba(11, 19, 35, 0.48)',
+    borderColor: colors.activeBorder,
+    backgroundColor: colors.surface,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -40,10 +43,11 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '800',
-    letterSpacing: 2,
+    letterSpacing: 1,
+    fontFamily: monoFontFamily,
   },
   arrow: {
-    color: '#C6D8FF',
+    color: colors.purple,
     fontSize: 22,
     lineHeight: 24,
   },

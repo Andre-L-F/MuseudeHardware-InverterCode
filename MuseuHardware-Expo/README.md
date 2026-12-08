@@ -4,7 +4,7 @@ Aplicativo do Projeto Integrador 2026/2, desenvolvido com Expo, React Native e T
 
 ## Experiência atual
 
-O fluxo possui três telas e segue uma direção visual editorial inspirada nas referências aprovadas pelo grupo: tipografia serifada de alto contraste, composição assimétrica, fundo atmosférico, linhas ornamentais finas e detalhes luminosos pontuais. A seleção de eras remete a um painel cronológico iluminado, enquanto a exposição apresenta o hardware como protagonista visual.
+O fluxo possui três telas e usa a identidade visual Inverter Code: fundo quase preto, malha técnica discreta, superfícies escuras, textos claros e roxo reservado à marca e aos estados ativos. A linha do tempo reage à seleção de uma era com uma onda luminosa que se expande a partir do toque.
 
 O fluxo foi organizado em três telas:
 
@@ -12,11 +12,13 @@ O fluxo foi organizado em três telas:
 2. **Seleção de eras:** linha do tempo interativa com os cinco períodos históricos definidos no documento do PI. O visitante pode selecionar uma era ou começar pela primeira.
 3. **Exposição:** cena imersiva com fotografia em tela cheia, hardware em destaque, contexto e navegação entre as eras.
 
-A tela de exposição é responsiva. Na primeira era, a sala da Bombe ocupa todo o fundo e a Enigma aparece em primeiro plano. Na segunda, a fotografia do primeiro transistor compõe o fundo e o BC635 fica em destaque. Na terceira, uma foto histórica do Apple II compõe o fundo para o computador recortado em primeiro plano. Em telas estreitas, peça e texto se reorganizam verticalmente. Blocos de notas, listas de fontes e fichas de crédito foram retirados da interface; os registros de imagem e licença permanecem em `CREDITOS_DAS_IMAGENS.md`.
+A tela de exposição é responsiva. As imagens de fundo das salas e as peças em primeiro plano foram preservadas. Em telas estreitas, peça e texto se reorganizam verticalmente. Cada era inclui um contexto brasileiro com referência clicável, e as fontes principais do artefato também podem ser abertas na exposição. A troca de capítulo tem uma entrada suave em opacidade e deslocamento. A família monoespaçada é usada em toda a interface: Courier New é priorizada na web e no iOS, com a família monoespaçada do sistema como fallback em Android. A tela inicial revela a palavra destacada do título com uma animação breve.
 
 ## Tecnologias
 
 - Expo SDK 58
+- `expo-image` para animações GIF e imagens multiplataforma
+- `react-native-safe-area-context` para respeitar áreas seguras e barras do sistema
 - React Native 0.88
 - React 19
 - TypeScript
@@ -64,9 +66,9 @@ No Expo Go, copie `.env.example` para `.env`, troque `localhost` pelo IPv4 do co
 
 ## Imagens
 
-As imagens da Enigma, dos transistores, do Apple II e do iPhone são arquivos locais fornecidos pelo grupo. A imagem da placa-mãe da era 4 e a GPU H100 da era 5 são carregadas por URLs do Wikimedia Commons, portanto precisam de conexão com a internet. Os créditos, autores, links e licenças estão em [`CREDITOS_DAS_IMAGENS.md`](./CREDITOS_DAS_IMAGENS.md); a origem e a licença das imagens fornecidas pelo grupo ainda precisam ser confirmadas.
+As imagens da Enigma, dos transistores, do Apple II e do iPhone são arquivos locais fornecidos pelo grupo. A placa-mãe da era 4 continua carregada por URL do Wikimedia Commons; a H100 da era 5 está incluída localmente para funcionar sem conexão. Os créditos, autores, links e licenças estão em [`CREDITOS_DAS_IMAGENS.md`](./CREDITOS_DAS_IMAGENS.md); a origem e a licença das imagens fornecidas pelo grupo ainda precisam ser confirmadas.
 
-As imagens de salas e contextos históricos enviados pelo grupo foram preservadas em `assets/images/`; `bombe-room.png`, `transistor-first-photo.png`, `apple-ii-history.jpg` e `iphone-jobs-2007.png` compõem os fundos das quatro primeiras eras.
+As imagens de salas e contextos históricos enviados pelo grupo foram preservadas em `assets/images/`; `bombe-room.png`, `transistor-first-photo.png`, `apple-ii-history.jpg` e `iphone-jobs-2007.png` compõem os fundos das quatro primeiras eras. A H100 está empacotada localmente em `assets/artefatos/nvidia-h100.png`, evitando depender da rede do celular durante a apresentação.
 
 A logo original da Inverter Code permanece em `assets/branding/inverter-code-logo.png`.
 
@@ -78,13 +80,20 @@ assets/
     enigma.png               # Enigma isolada com transparência
     transistor-bc635.png     # Transistor BC635 isolado com transparência
     iphone-original-pair.png # iPhone original isolado com transparência
+    nvidia-h100.png          # NVIDIA H100 local, licenciada sob CC BY 3.0
   branding/
     inverter-code-logo.png
+    inverter-code-glitch.gif
   images/                    # Fundos e imagens de contexto do acervo
     Apple_II_tranparent_800.png # Apple II isolado com transparência
 src/
   components/
+    BackgroundGrid.tsx
+    EncryptedText.tsx
     PrimaryButton.tsx
+  theme/
+    colors.ts
+    typography.ts
   data/
     eras.ts                   # Conteúdo e imagens associadas às cinco eras
   screens/
@@ -97,12 +106,18 @@ App.tsx
 CREDITOS_DAS_IMAGENS.md
 ```
 
-## Direção visual da versão 5
+## Direção visual da versão 5.13
 
-- Paleta carvão, marrom profundo e marfim, com acentos violetas e ciano.
-- Títulos editoriais com família serifada do sistema e textos auxiliares discretos.
-- Linha do tempo com marcos alternados acima/abaixo do eixo, conectores e miniaturas.
-- Exposição sem cartões genéricos: composição em tela cheia, hierarquia tipográfica e navegação discreta entre capítulos.
+- Fundo Void `#050507`, superfícies `#0C0C10`, malha `#14141B`, textos `#F5F5F7` e `#9A9AA6`, e roxo `#8B5CF6` para marca e estados ativos.
+- Família monoespaçada do sistema em toda a interface, com tamanhos ajustados para títulos e textos longos.
+- Linha do tempo com marcos alternados, conectores, miniaturas e uma malha discreta no fundo.
+- O efeito de onda foi refeito com `View` e `Animated` do React Native; a referência Aceternity usa elementos DOM e utilitários Tailwind, que não são usados diretamente nesta stack.
+- Exposição em tela cheia com a nova paleta, preservando as fotografias de fundo das salas.
+- Logo de entrada em GIF, ampliada e exibida com preservação da transparência.
+- Linha do tempo horizontal em telas largas e vertical em telas menores, sem rolagem lateral.
+- Áreas seguras aplicadas às três telas para respeitar notch, barra de status e navegação do celular.
+- Removidos o texto auxiliar que colidia com o título da linha do tempo e as anotações superior/inferior da entrada.
+- Removidos os halos circulares que ficavam atrás dos artefatos na exposição.
 - Na primeira era, a fotografia da sala da Bombe cobre o fundo; a Enigma aparece em primeiro plano e o contexto integra a mesma cena.
 - Notas numeradas, listas de fontes e fichas de imagem não aparecem na interface da exposição.
 
@@ -114,12 +129,11 @@ CREDITOS_DAS_IMAGENS.md
 
 ## Estado do conteúdo
 
-O acervo exibido nesta versão tem um hardware protagonista por era. Os textos são uma primeira organização para validar a experiência e ainda devem ser complementados com outros marcos, contribuições brasileiras e fontes históricas. A estrutura de dados permite ampliar o acervo sem reconstruir as telas.
+O acervo exibido nesta versão tem um hardware protagonista por era. Cada período também apresenta um marco brasileiro relacionado à história do hardware, com referência consultável na própria tela. O conteúdo pode ser ampliado na estrutura `src/data/eras.ts` sem reconstruir as telas. A pesquisa de novos artefatos e a confirmação da origem/licença das imagens fornecidas pelo grupo continuam como trabalho editorial.
 
 ## Próximas etapas
 
-1. Revisar e ampliar a pesquisa histórica de cada período.
-2. Incluir acontecimentos e iniciativas brasileiras em todas as eras.
-3. Adicionar vários marcos e hardwares por período.
-4. Implementar registro das interações na API Spring Boot do grupo.
-5. Testar em celular, tablet e navegador e realizar avaliação heurística.
+1. Revisar e ampliar a pesquisa histórica e incluir novos marcos por período.
+2. Confirmar a origem e a licença das imagens fornecidas pelo grupo.
+3. Demonstrar o registro das interações na API Spring Boot durante a apresentação.
+4. Realizar avaliação heurística e registrar as melhorias de interface.

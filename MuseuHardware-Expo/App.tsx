@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { StatusBar, StyleSheet, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { InicioScreen } from './src/screens/InicioScreen';
 import { SelecaoEraScreen } from './src/screens/SelecaoEraScreen';
 import { ExposicaoScreen } from './src/screens/ExposicaoScreen';
 import { eras } from './src/data/eras';
 import { registrarAcessoEra } from './src/services/interacoes';
+import { colors } from './src/theme/colors';
 
 type AppScreen = 'inicio' | 'selecao' | 'exposicao';
 
@@ -28,35 +30,37 @@ export default function App() {
   };
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
-      {screen === 'inicio' ? (
-        <InicioScreen onStart={() => setScreen('selecao')} />
-      ) : null}
+    <SafeAreaProvider>
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" />
+        {screen === 'inicio' ? (
+          <InicioScreen onStart={() => setScreen('selecao')} />
+        ) : null}
 
-      {screen === 'selecao' ? (
-        <SelecaoEraScreen
-          onBack={() => setScreen('inicio')}
-          onOpenEra={openEra}
-          onStartFromBeginning={() => openEra(0)}
-        />
-      ) : null}
+        {screen === 'selecao' ? (
+          <SelecaoEraScreen
+            onBack={() => setScreen('inicio')}
+            onOpenEra={openEra}
+            onStartFromBeginning={() => openEra(0)}
+          />
+        ) : null}
 
-      {screen === 'exposicao' ? (
-        <ExposicaoScreen
-          eraIndex={selectedEraIndex}
-          onBackToTimeline={() => setScreen('selecao')}
-          onSelectEra={registrarVisita}
-          onExit={() => setScreen('inicio')}
-        />
-      ) : null}
-    </View>
+        {screen === 'exposicao' ? (
+          <ExposicaoScreen
+            eraIndex={selectedEraIndex}
+            onBackToTimeline={() => setScreen('selecao')}
+            onSelectEra={registrarVisita}
+            onExit={() => setScreen('inicio')}
+          />
+        ) : null}
+      </View>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#070911',
+    backgroundColor: colors.void,
   },
 });

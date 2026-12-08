@@ -1,5 +1,47 @@
 # Histórico de versões
 
+## v5.13 — Ajustes mobile e exposição
+
+- Criado layout vertical para a linha do tempo abaixo do breakpoint de desktop, eliminando a rolagem lateral em celular.
+- Removido o texto auxiliar que se sobrepunha ao cabeçalho da linha do tempo e as anotações superiores e inferiores da tela inicial.
+- Aplicado `SafeAreaProvider`/`SafeAreaView` nas telas para respeitar status bar, recortes e área de navegação.
+- Empacotada localmente a imagem NVIDIA H100 licenciada em CC BY 3.0 para garantir carregamento offline.
+- Removidos os círculos translúcidos atrás das peças e padronizada a exibição de imagens com `expo-image`.
+
+## v5.12 — Logo de entrada animada
+
+- Substituída a marca estática da tela inicial pelo GIF de glitch enviado pelo grupo.
+- Ampliado o espaço da logo e mantido o ajuste responsivo em telas compactas e em paisagem.
+- Usado `expo-image` para reproduzir o GIF em Android, iOS e web sem alterar as demais telas.
+
+## v5.11 — Identidade Inverter Code e malha interativa
+
+- Aplicada a paleta preta, cinza e roxa na entrada, seleção de eras e exposição.
+- Adicionada uma malha quadriculada sutil no fundo da entrada e da linha do tempo.
+- Adaptado o efeito ripple de Aceternity para `View` e `Animated` nativos, sem adicionar dependências.
+- Mantidas intactas as imagens de fundo das salas nas exposições.
+
+## v5.10 — Título inicial animado e fonte unificada
+
+- Movido o efeito de texto cifrado para a palavra destacada do título da tela inicial.
+- Aplicada a família monoespaçada do sistema a todos os textos e ajustados os títulos para caber em telas estreitas.
+- Mantidas a leitura acessível do título final e a preferência por movimento reduzido.
+
+## v5.9 — Título animado e metadados monoespaçados
+
+- Recriado o efeito de texto cifrado em React Native, aplicado uma vez à frase destacada do título da linha do tempo.
+- Exibido o título final para leitores de tela e respeitada a preferência do sistema por movimento reduzido.
+- Aplicada a família monoespaçada nativa a anos, números e rótulos curtos, mantendo a tipografia editorial nos títulos e textos de leitura.
+- Mantida a stack Expo, React Native e TypeScript sem adicionar dependências.
+
+## v5.8 — Contexto brasileiro e transições
+
+- Acrescentado um marco brasileiro em cada período, com fonte consultável na tela de exposição.
+- Exibidas referências históricas do artefato como links para leitura complementar.
+- Aplicada uma transição breve de opacidade e deslocamento ao navegar entre eras.
+- Suavizada a moldura e a linha do tempo para reduzir o brilho neon e reforçar a leitura editorial.
+- Alinhado o nome e o intervalo da segunda era aos períodos definidos no Projeto Integrador.
+
 ## v5.7 — Integração do registro de visitas
 
 - Conectado o front ao `POST /api/interacoes` do Spring Boot.
@@ -68,4 +110,4 @@
 
 ## Observações
 
-O acervo de um hardware por era é uma base inicial de interface. Os textos históricos, a contextualização brasileira e a seleção de novos marcos ainda precisam ser pesquisados, revisados e ampliados antes da entrega final.
+O acervo mantém um hardware protagonista por era. Os cinco contextos brasileiros e as referências clicáveis são uma primeira camada editorial; o grupo pode acrescentar novos marcos e revisar as fontes sem alterar a estrutura das telas.

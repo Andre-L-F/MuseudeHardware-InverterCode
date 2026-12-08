@@ -1,16 +1,21 @@
+import { useEffect, useRef } from 'react';
 import {
-  Image,
+  Animated,
   ImageBackground,
+  Linking,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
-  Text,
   View,
   useWindowDimensions,
 } from 'react-native';
+import { Image } from 'expo-image';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppText as Text } from '../components/AppText';
 import { roomImages } from '../assets/roomImages';
 import { eras } from '../data/eras';
+import { colors } from '../theme/colors';
+import { monoFontFamily } from '../theme/typography';
 
 interface ExposicaoScreenProps {
   eraIndex: number;
@@ -32,6 +37,35 @@ export function ExposicaoScreen({
   const exhibit = era.exhibit;
   const roomImage = roomImages[era.id as keyof typeof roomImages] ?? roomImages.primordios;
   const objectHeight = Math.max(280, Math.min(height * 0.46, 400));
+  const transition = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    transition.stopAnimation();
+    transition.setValue(0);
+    Animated.timing(transition, {
+      toValue: 1,
+      duration: 360,
+      useNativeDriver: true,
+    }).start();
+  }, [eraIndex, transition]);
+
+  const openSource = (url: string) => {
+    void Linking.openURL(url).catch((error: unknown) => {
+      console.warn('Não foi possível abrir a fonte histórica.', error);
+    });
+  };
+
+  const entranceStyle = {
+    opacity: transition,
+    transform: [
+      {
+        translateY: transition.interpolate({
+          inputRange: [0, 1],
+          outputRange: [14, 0],
+        }),
+      },
+    ],
+  };
 
   const goToPrevious = () => onSelectEra(Math.max(0, eraIndex - 1));
   const goToNext = () => onSelectEra(Math.min(eras.length - 1, eraIndex + 1));
@@ -65,7 +99,7 @@ export function ExposicaoScreen({
               <Image
                 source={require('../../assets/branding/inverter-code-logo.png')}
                 style={styles.headerLogo}
-                resizeMode="contain"
+                contentFit="contain"
                 accessibilityLabel="Inverter Code"
               />
             </View>
@@ -91,11 +125,12 @@ export function ExposicaoScreen({
             isWide ? styles.scrollContentWide : styles.scrollContentCompact,
           ]}
         >
-          <View
+          <Animated.View
             style={[
               styles.hero,
               isWide ? styles.heroWide : styles.heroCompact,
               isCompact && isWide && styles.heroWideCompact,
+              entranceStyle,
             ]}
           >
             <View
@@ -106,11 +141,9 @@ export function ExposicaoScreen({
                 isWide && { height: isCompact ? 430 : 590 },
               ]}
             >
-              <View pointerEvents="none" style={styles.objectHalo} />
-              <View pointerEvents="none" style={styles.objectHaloInner} />
               <Image
                 source={exhibit.image}
-                resizeMode="contain"
+                contentFit="contain"
                 style={[
                   styles.artworkImage,
                   !isWide && styles.artworkImageCompact,
@@ -144,8 +177,36 @@ export function ExposicaoScreen({
               <Text style={[styles.exhibitDescription, isWide && styles.exhibitDescriptionWide]}>
                 {exhibit.description}
               </Text>
+
+              <View style={styles.brazilContext}>
+                <Text style={styles.brazilEyebrow}>CONEXÃO BRASILEIRA</Text>
+                <Text style={styles.brazilCopy}>{era.brazilContext}</Text>
+                <Pressable
+                  accessibilityRole="link"
+                  onPress={() => openSource(era.brazilSource.url)}
+                  style={styles.sourceLink}
+                >
+                  <Text style={styles.sourceLinkText}>{era.brazilSource.label} ↗</Text>
+                </Pressable>
+              </View>
+
+              {exhibit.historicalSources?.length ? (
+                <View style={styles.historicalSources}>
+                  <Text style={styles.sourcesEyebrow}>FONTES DO ACERVO</Text>
+                  {exhibit.historicalSources.map((source) => (
+                    <Pressable
+                      key={source.url}
+                      accessibilityRole="link"
+                      onPress={() => openSource(source.url)}
+                      style={styles.sourceLink}
+                    >
+                      <Text style={styles.sourceLinkText}>{source.label} ↗</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : null}
             </View>
-          </View>
+          </Animated.View>
         </ScrollView>
 
         <View style={[styles.bottomNavigation, !isWide && styles.bottomNavigationCompact]}>
@@ -193,7 +254,7 @@ export function ExposicaoScreen({
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, overflow: 'hidden', backgroundColor: '#14110E' },
+  screen: { flex: 1, overflow: 'hidden', backgroundColor: colors.void },
   backgroundLayer: { ...StyleSheet.absoluteFill },
   backgroundImage: {
     ...StyleSheet.absoluteFill,
@@ -202,8 +263,8 @@ const styles = StyleSheet.create({
     opacity: 0.9,
     transform: [{ scale: 1.04 }],
   },
-  backgroundShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(14,12,10,0.67)' },
-  backgroundVignette: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(12,10,8,0.17)' },
+  backgroundShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(5,5,7,0.67)' },
+  backgroundVignette: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(5,5,7,0.20)' },
   safeArea: { flex: 1 },
   header: {
     minHeight: 74,
@@ -212,22 +273,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(224,213,193,0.18)',
+    borderBottomColor: colors.border,
   },
   headerCompact: { minHeight: 58, paddingHorizontal: 14 },
   headerMenu: { flexDirection: 'row', alignItems: 'center', gap: 11, minWidth: 180 },
   headerMenuCompact: { minWidth: 24 },
-  menuGlyph: { color: '#E6E0D4', fontSize: 22 },
-  headerLink: { color: 'rgba(234,225,209,0.72)', fontSize: 8, letterSpacing: 1.8, fontWeight: '700' },
+  menuGlyph: { color: colors.text, fontSize: 22 },
+  headerLink: { color: colors.muted, fontSize: 8, letterSpacing: 0.8, fontWeight: '700', fontFamily: monoFontFamily },
   headerBrand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   headerBrandCompact: { gap: 0 },
-  logoPlate: { width: 61, height: 38, padding: 2, backgroundColor: '#ECE6F1', borderRadius: 2 },
+  logoPlate: { width: 61, height: 38, padding: 2 },
   logoPlateCompact: { width: 47, height: 30 },
-  headerLogo: { width: '100%', height: '100%' },
-  brandSub: { color: 'rgba(236,225,204,0.72)', fontSize: 7, letterSpacing: 1.9 },
+  headerLogo: { width: '100%', height: '100%', tintColor: colors.purple },
+  brandSub: { color: colors.text, fontSize: 7, letterSpacing: 0.8, fontFamily: monoFontFamily },
   headerNav: { flexDirection: 'row', alignItems: 'center', gap: 27, minWidth: 180, justifyContent: 'flex-end' },
   headerNavCompact: { minWidth: 42, gap: 0 },
-  headerNavText: { color: 'rgba(231,222,207,0.76)', fontSize: 8, letterSpacing: 1.6, fontWeight: '700' },
+  headerNavText: { color: colors.muted, fontSize: 8, letterSpacing: 0.7, fontWeight: '700', fontFamily: monoFontFamily },
   scrollContent: { flexGrow: 1, justifyContent: 'center', paddingBottom: 16 },
   scrollContentWide: { paddingHorizontal: 36, paddingTop: 12 },
   scrollContentCompact: { paddingHorizontal: 14, paddingTop: 8 },
@@ -238,23 +299,6 @@ const styles = StyleSheet.create({
   objectStage: { alignItems: 'center', justifyContent: 'center', position: 'relative' },
   objectStageWide: { flex: 1.15, minHeight: 550 },
   objectStageCompact: { width: '100%', minHeight: 230 },
-  objectHalo: {
-    position: 'absolute',
-    width: '74%',
-    height: '72%',
-    borderRadius: 999,
-    backgroundColor: 'rgba(224,177,111,0.09)',
-    borderWidth: 1,
-    borderColor: 'rgba(234,209,169,0.14)',
-  },
-  objectHaloInner: {
-    position: 'absolute',
-    width: '58%',
-    height: '58%',
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(234,209,169,0.10)',
-  },
   artworkImage: {
     width: '112%',
     height: '100%',
@@ -270,28 +314,35 @@ const styles = StyleSheet.create({
   articleColumnWide: { flex: 0.85, width: 'auto', paddingHorizontal: 18, paddingTop: 0, paddingBottom: 0 },
   articleMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 13 },
   articleMetaDot: { width: 5, height: 5, borderRadius: 3 },
-  articleEyebrow: { fontSize: 8, letterSpacing: 2, fontWeight: '800' },
-  articleMetaSeparator: { width: 1, height: 12, backgroundColor: 'rgba(229,215,192,0.32)', marginHorizontal: 2 },
-  articlePeriod: { color: 'rgba(225,215,198,0.72)', fontSize: 8, letterSpacing: 1.4 },
-  eraName: { color: 'rgba(239,229,210,0.72)', fontFamily: 'serif', fontSize: 17, fontStyle: 'italic', marginBottom: 5 },
-  exhibitName: { color: '#F5EBDD', fontFamily: 'serif', fontSize: 37, lineHeight: 44, fontWeight: '400', letterSpacing: -0.5 },
-  exhibitNameWide: { fontSize: 48, lineHeight: 55 },
+  articleEyebrow: { fontSize: 8, letterSpacing: 0.7, fontWeight: '800', fontFamily: monoFontFamily },
+  articleMetaSeparator: { width: 1, height: 12, backgroundColor: colors.border, marginHorizontal: 2 },
+  articlePeriod: { color: colors.muted, fontSize: 8, letterSpacing: 0.5, fontFamily: monoFontFamily },
+  eraName: { color: colors.muted, fontFamily: monoFontFamily, fontSize: 14, fontStyle: 'italic', marginBottom: 5 },
+  exhibitName: { color: colors.text, fontFamily: monoFontFamily, fontSize: 30, lineHeight: 38, fontWeight: '400', letterSpacing: -0.5 },
+  exhibitNameWide: { fontSize: 36, lineHeight: 44 },
   exhibitSubline: { flexDirection: 'row', alignItems: 'center', gap: 9, marginTop: 9, flexWrap: 'wrap' },
-  exhibitYear: { color: '#E2BD8C', fontSize: 11, fontWeight: '700', letterSpacing: 1.2 },
-  sublineDot: { width: 3, height: 3, borderRadius: 2, backgroundColor: 'rgba(229,216,194,0.65)' },
-  exhibitCategory: { color: 'rgba(240,232,219,0.72)', fontSize: 10, flexShrink: 1 },
+  exhibitYear: { color: colors.purple, fontSize: 11, fontWeight: '700', letterSpacing: 0.4, fontFamily: monoFontFamily },
+  sublineDot: { width: 3, height: 3, borderRadius: 2, backgroundColor: colors.muted },
+  exhibitCategory: { color: 'rgba(245,245,247,0.78)', fontSize: 10, flexShrink: 1 },
   titleDivider: { flexDirection: 'row', alignItems: 'center', marginTop: 20, marginBottom: 13, gap: 10 },
-  titleDividerAccent: { width: 31, height: 2, backgroundColor: '#C49BEA' },
-  titleDividerLine: { width: 78, height: 1, backgroundColor: 'rgba(225,206,168,0.36)' },
-  editorialQuote: { color: '#E4D1B1', fontFamily: 'serif', fontSize: 19, lineHeight: 27, fontStyle: 'italic', marginBottom: 14, maxWidth: 580 },
-  exhibitDescription: { color: 'rgba(246,239,226,0.86)', fontSize: 13, lineHeight: 22, maxWidth: 600 },
+  titleDividerAccent: { width: 31, height: 2, backgroundColor: colors.purple },
+  titleDividerLine: { width: 78, height: 1, backgroundColor: colors.border },
+  editorialQuote: { color: '#E6D9FA', fontFamily: monoFontFamily, fontSize: 16, lineHeight: 24, fontStyle: 'italic', marginBottom: 14, maxWidth: 580 },
+  exhibitDescription: { color: 'rgba(245,245,247,0.86)', fontSize: 13, lineHeight: 22, maxWidth: 600 },
   exhibitDescriptionWide: { fontSize: 14, lineHeight: 24 },
+  brazilContext: { marginTop: 24, paddingLeft: 14, paddingVertical: 2, borderLeftWidth: 2, borderLeftColor: colors.activeBorder, maxWidth: 620 },
+  brazilEyebrow: { color: colors.glow, fontSize: 9, letterSpacing: 0.6, fontWeight: '800', marginBottom: 7, fontFamily: monoFontFamily },
+  brazilCopy: { color: 'rgba(245,245,247,0.84)', fontSize: 13, lineHeight: 21 },
+  historicalSources: { marginTop: 18, gap: 7, maxWidth: 620 },
+  sourcesEyebrow: { color: colors.muted, fontSize: 8, letterSpacing: 0.5, fontWeight: '700', marginBottom: 2, fontFamily: monoFontFamily },
+  sourceLink: { alignSelf: 'flex-start', paddingVertical: 4 },
+  sourceLinkText: { color: '#DCC8FF', fontSize: 10, lineHeight: 16, textDecorationLine: 'underline' },
   bottomNavigation: {
     minHeight: 60,
     marginHorizontal: 36,
     paddingTop: 11,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(221,207,181,0.24)',
+    borderTopColor: colors.border,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -301,16 +352,16 @@ const styles = StyleSheet.create({
   navSide: { flexDirection: 'row', alignItems: 'center', gap: 10, minWidth: 155 },
   navSideCompact: { flex: 1, minWidth: 0, gap: 4 },
   navSideRight: { justifyContent: 'flex-end' },
-  navArrow: { color: '#E3C293', fontSize: 22 },
-  navSmall: { color: 'rgba(236,225,206,0.62)', fontSize: 6, letterSpacing: 1.2 },
+  navArrow: { color: colors.purple, fontSize: 22 },
+  navSmall: { color: colors.muted, fontSize: 6, letterSpacing: 0.3, fontFamily: monoFontFamily },
   navSmallCompact: { fontSize: 5, letterSpacing: 0.7 },
   navSmallRight: { textAlign: 'right' },
-  navLabel: { color: 'rgba(249,242,230,0.88)', fontFamily: 'serif', fontSize: 12, marginTop: 2 },
+  navLabel: { color: colors.text, fontFamily: monoFontFamily, fontSize: 10, marginTop: 2 },
   navLabelCompact: { fontSize: 9 },
   navLabelRight: { textAlign: 'right' },
   navProgress: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, maxWidth: 150 },
   navProgressCompact: { maxWidth: 42, gap: 3 },
-  navProgressLine: { flex: 1, height: 2, backgroundColor: 'rgba(229,216,194,0.35)' },
-  navProgressLineActive: { backgroundColor: '#D2A9F1' },
+  navProgressLine: { flex: 1, height: 2, backgroundColor: colors.border },
+  navProgressLineActive: { backgroundColor: colors.purple },
   disabledNav: { opacity: 0.36 },
 });
