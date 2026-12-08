@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   ImageBackground,
@@ -35,11 +35,13 @@ export function ExposicaoScreen({
   const isCompact = height < 700;
   const era = eras[eraIndex];
   const exhibit = era.exhibit;
+  const [sourcesOpen, setSourcesOpen] = useState(false);
   const roomImage = roomImages[era.id as keyof typeof roomImages] ?? roomImages.primordios;
   const objectHeight = Math.max(280, Math.min(height * 0.46, 400));
   const transition = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    setSourcesOpen(false);
     transition.stopAnimation();
     transition.setValue(0);
     Animated.timing(transition, {
@@ -178,6 +180,25 @@ export function ExposicaoScreen({
                 {exhibit.description}
               </Text>
 
+              <View style={styles.complexityPanel}>
+                <View style={styles.complexityHeadingRow}>
+                  <View style={styles.complexityAccent} />
+                  <Text style={styles.complexityEyebrow}>COMPLEXIDADE ALGORÍTMICA</Text>
+                </View>
+                <View style={styles.complexityMetaRow}>
+                  <View style={styles.complexityTaskBlock}>
+                    <Text style={styles.complexityLabel}>TAREFA ANALISADA</Text>
+                    <Text style={styles.complexityTask}>{exhibit.complexity.task}</Text>
+                  </View>
+                  <View style={styles.complexityOrderBlock}>
+                    <Text style={styles.complexityLabel}>ORDEM</Text>
+                    <Text style={styles.complexityOrder}>{exhibit.complexity.order}</Text>
+                  </View>
+                </View>
+                <Text style={styles.complexityImpact}>{exhibit.complexity.impact}</Text>
+                <Text style={styles.complexityNote}>{exhibit.complexity.note}</Text>
+              </View>
+
               <View style={styles.brazilContext}>
                 <Text style={styles.brazilEyebrow}>CONEXÃO BRASILEIRA</Text>
                 <Text style={styles.brazilCopy}>{era.brazilContext}</Text>
@@ -192,17 +213,29 @@ export function ExposicaoScreen({
 
               {exhibit.historicalSources?.length ? (
                 <View style={styles.historicalSources}>
-                  <Text style={styles.sourcesEyebrow}>FONTES DO ACERVO</Text>
-                  {exhibit.historicalSources.map((source) => (
-                    <Pressable
-                      key={source.url}
-                      accessibilityRole="link"
-                      onPress={() => openSource(source.url)}
-                      style={styles.sourceLink}
-                    >
-                      <Text style={styles.sourceLinkText}>{source.label} ↗</Text>
-                    </Pressable>
-                  ))}
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityState={{ expanded: sourcesOpen }}
+                    onPress={() => setSourcesOpen((open) => !open)}
+                    style={styles.sourcesToggle}
+                  >
+                    <Text style={styles.sourcesToggleText}>
+                      {sourcesOpen ? 'OCULTAR FONTES DO ACERVO' : 'CONSULTAR FONTES DO ACERVO'}
+                    </Text>
+                    <Text style={styles.sourcesToggleMark}>{sourcesOpen ? '−' : '+'}</Text>
+                  </Pressable>
+                  {sourcesOpen
+                    ? exhibit.historicalSources.map((source) => (
+                        <Pressable
+                          key={source.url}
+                          accessibilityRole="link"
+                          onPress={() => openSource(source.url)}
+                          style={styles.sourceLink}
+                        >
+                          <Text style={styles.sourceLinkText}>{source.label} ↗</Text>
+                        </Pressable>
+                      ))
+                    : null}
                 </View>
               ) : null}
             </View>
@@ -327,14 +360,38 @@ const styles = StyleSheet.create({
   titleDivider: { flexDirection: 'row', alignItems: 'center', marginTop: 20, marginBottom: 13, gap: 10 },
   titleDividerAccent: { width: 31, height: 2, backgroundColor: colors.purple },
   titleDividerLine: { width: 78, height: 1, backgroundColor: colors.border },
-  editorialQuote: { color: '#E6D9FA', fontFamily: monoFontFamily, fontSize: 16, lineHeight: 24, fontStyle: 'italic', marginBottom: 14, maxWidth: 580 },
-  exhibitDescription: { color: 'rgba(245,245,247,0.86)', fontSize: 13, lineHeight: 22, maxWidth: 600 },
-  exhibitDescriptionWide: { fontSize: 14, lineHeight: 24 },
+  editorialQuote: { color: '#E6D9FA', fontFamily: monoFontFamily, fontSize: 17, lineHeight: 26, fontWeight: '600', fontStyle: 'italic', marginBottom: 14, maxWidth: 580 },
+  exhibitDescription: { color: 'rgba(245,245,247,0.96)', fontSize: 15, lineHeight: 25, fontWeight: '600', maxWidth: 600 },
+  exhibitDescriptionWide: { fontSize: 16, lineHeight: 27 },
+  complexityPanel: {
+    marginTop: 18,
+    padding: 13,
+    gap: 9,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderLeftWidth: 2,
+    borderLeftColor: colors.purple,
+    backgroundColor: 'rgba(12,12,16,0.82)',
+    maxWidth: 620,
+  },
+  complexityHeadingRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  complexityAccent: { width: 5, height: 5, backgroundColor: colors.purple },
+  complexityEyebrow: { color: colors.glow, fontSize: 8, letterSpacing: 0.7, fontWeight: '800', fontFamily: monoFontFamily },
+  complexityMetaRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 },
+  complexityTaskBlock: { flex: 1, gap: 4 },
+  complexityLabel: { color: colors.muted, fontSize: 7, letterSpacing: 0.5, fontFamily: monoFontFamily },
+  complexityTask: { color: colors.text, fontSize: 11, lineHeight: 17, fontFamily: monoFontFamily, fontWeight: '500' },
+  complexityOrderBlock: { minWidth: 76, paddingHorizontal: 8, paddingVertical: 6, gap: 4, backgroundColor: 'rgba(139,92,246,0.10)', borderWidth: 1, borderColor: 'rgba(139,92,246,0.35)' },
+  complexityOrder: { color: '#DCC8FF', fontSize: 10, lineHeight: 14, fontWeight: '700', fontFamily: monoFontFamily },
+  complexityImpact: { color: 'rgba(245,245,247,0.96)', fontSize: 12, lineHeight: 20, fontWeight: '500' },
+  complexityNote: { color: '#B9B9C4', fontSize: 10, lineHeight: 16, fontWeight: '500' },
   brazilContext: { marginTop: 24, paddingLeft: 14, paddingVertical: 2, borderLeftWidth: 2, borderLeftColor: colors.activeBorder, maxWidth: 620 },
   brazilEyebrow: { color: colors.glow, fontSize: 9, letterSpacing: 0.6, fontWeight: '800', marginBottom: 7, fontFamily: monoFontFamily },
-  brazilCopy: { color: 'rgba(245,245,247,0.84)', fontSize: 13, lineHeight: 21 },
-  historicalSources: { marginTop: 18, gap: 7, maxWidth: 620 },
-  sourcesEyebrow: { color: colors.muted, fontSize: 8, letterSpacing: 0.5, fontWeight: '700', marginBottom: 2, fontFamily: monoFontFamily },
+  brazilCopy: { color: 'rgba(245,245,247,0.95)', fontSize: 14, lineHeight: 24, fontWeight: '500' },
+  historicalSources: { marginTop: 12, gap: 6, maxWidth: 620 },
+  sourcesToggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 7, borderBottomWidth: 1, borderBottomColor: colors.border },
+  sourcesToggleText: { color: colors.muted, fontSize: 8, letterSpacing: 0.6, fontWeight: '700', fontFamily: monoFontFamily },
+  sourcesToggleMark: { color: colors.purple, fontSize: 16, lineHeight: 18 },
   sourceLink: { alignSelf: 'flex-start', paddingVertical: 4 },
   sourceLinkText: { color: '#DCC8FF', fontSize: 10, lineHeight: 16, textDecorationLine: 'underline' },
   bottomNavigation: {

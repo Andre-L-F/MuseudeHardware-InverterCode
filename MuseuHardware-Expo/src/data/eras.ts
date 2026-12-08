@@ -22,12 +22,20 @@ export const eras: Era[] = [
       url: 'https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv42899.pdf',
     },
     accent: '#8B5CF6',
+    timelineImage: require('../../assets/linha-do-tempo/alan-turing.jpg'),
+    timelineImageAlt: 'Alan Turing, matemático e criptoanalista ligado ao trabalho de quebra da Enigma em Bletchley Park.',
     exhibit: {
       name: 'Máquina Enigma',
       year: 'C. 1930',
       category: 'Máquina eletromecânica de cifragem',
       description:
         'Com rotores eletromecânicos, a Enigma transformava letras em cifras e protegeu comunicações militares alemãs durante a Segunda Guerra Mundial. Em Bletchley Park, Alan Turing contribuiu para desenvolver a Bombe, máquina que ajudava a testar configurações e avançava o trabalho anterior de criptógrafos poloneses.',
+      complexity: {
+        task: 'Cifrar uma mensagem com n caracteres',
+        order: 'O(n)',
+        impact: 'Cada caractere passa por uma sequência fixa de operações nos rotores. A automação reduziu o tempo por letra, enquanto o total de operações continuou crescendo linearmente com o tamanho da mensagem.',
+        note: 'A máquina acelerou a execução; não mudou a classe assintótica da cifragem.',
+      },
       facts: [
         'Rotores e circuitos elétricos alteravam a substituição das letras a cada tecla pressionada.',
         'A máquina era usada para cifrar mensagens; a transmissão ocorria por rádio em código Morse.',
@@ -70,12 +78,20 @@ export const eras: Era[] = [
       url: 'https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/',
     },
     accent: '#8B5CF6',
+    timelineImage: require('../../assets/linha-do-tempo/john-bardeen.jpg'),
+    timelineImageAlt: 'John Bardeen, co-inventor do transistor de contato pontual.',
     exhibit: {
       name: 'A evolução do transistor',
       year: '1947+',
       category: 'Do protótipo de germânio ao BC635 de silício',
       description:
         'Em 1947, John Bardeen e Walter Brattain demonstraram o primeiro transistor de contato pontual nos Bell Labs, com contribuições teóricas de William Shockley. Essa descoberta ajudou a substituir válvulas em diversas aplicações e impulsionou a miniaturização dos circuitos. O BC635 em primeiro plano é um exemplo posterior: um transistor NPN de silício.',
+      complexity: {
+        task: 'Processar n valores um a um',
+        order: 'O(n)',
+        impact: 'Transistores permitiram circuitos menores, mais eficientes e com comutação mais rápida. Um algoritmo que visita cada valor ainda executa n etapas; o hardware reduz o custo de cada etapa.',
+        note: 'O ganho de velocidade é constante para a tarefa; a classe O(n) permanece.',
+      },
       facts: [
         'O primeiro transistor de contato pontual foi demonstrado em 1947 por John Bardeen e Walter Brattain.',
         'William Shockley contribuiu para a teoria e para o desenvolvimento posterior dos transistores de junção.',
@@ -118,12 +134,20 @@ export const eras: Era[] = [
       url: 'https://www.fdte.org.br/fdte/origens/',
     },
     accent: '#8B5CF6',
+    timelineImage: require('../../assets/linha-do-tempo/steve-jobs-macintosh.jpg'),
+    timelineImageAlt: 'Steve Jobs ao lado de um Macintosh, representando a expansão dos computadores pessoais.',
     exhibit: {
       name: 'Apple II',
       year: '1977',
       category: 'Microcomputador pessoal com gráficos coloridos',
       description:
         'Projetado por Steve Wozniak e lançado em 1977, o Apple II combinava teclado integrado, BASIC, gráficos coloridos e possibilidade de expansão. O Disk II, lançado em 1978, facilitou o armazenamento de programas; em 1979, o VisiCalc ajudou a levar o computador pessoal para escolas, lares e negócios.',
+      complexity: {
+        task: 'Percorrer n registros uma vez',
+        order: 'O(n)',
+        impact: 'O microprocessador levou a execução de programas para computadores pessoais. Ler cada registro uma vez continua exigindo n etapas, mas se tornou mais rápido e acessível em casa, na escola e no trabalho.',
+        note: 'A mudança de O(n) para outra classe depende do algoritmo e da estrutura de dados, não apenas do processador.',
+      },
       facts: [
         'Steve Wozniak projetou o Apple II, apresentado em 1977.',
         'A unidade de disquete Disk II chegou em 1978.',
@@ -166,12 +190,20 @@ export const eras: Era[] = [
       url: 'https://www.serpro.gov.br/menu/noticias/noticias-antigas/internet-mudou-o-cotidiano-do-mundo',
     },
     accent: '#8B5CF6',
+    timelineImage: require('../../assets/linha-do-tempo/steve-jobs-iphone.webp'),
+    timelineImageAlt: 'Steve Jobs apresentando o iPhone de primeira geração em 2007.',
     exhibit: {
       name: 'iPhone (1ª geração)',
       year: '2007',
       category: 'Smartphone multitoque com internet móvel',
       description:
         'Apresentado por Steve Jobs em 9 de janeiro de 2007, o iPhone reuniu telefone móvel, iPod com controles por toque e comunicação pela internet em um aparelho de bolso. A tela multitoque e o software colocaram navegação, comunicação e mídia no mesmo dispositivo, ajudando a redefinir a relação cotidiana com a computação. O primeiro modelo começou a ser vendido nos Estados Unidos em 29 de junho de 2007.',
+      complexity: {
+        task: 'Buscar um item em n registros ordenados',
+        order: 'O(n) → O(log n)',
+        impact: 'Uma busca sequencial pode examinar n itens. A busca binária reduz as comparações para log₂(n), desde que os dados estejam ordenados; dispositivos conectados ampliaram o acesso, enquanto o ganho assintótico vem do algoritmo.',
+        note: 'O smartphone não altera a classe por si só: algoritmo e organização dos dados determinam esse ganho.',
+      },
       facts: [
         'Steve Jobs apresentou o iPhone em 9 de janeiro de 2007 como telefone, iPod com tela ampla e dispositivo de comunicação pela internet.',
         'A interface multitoque permitia controlar o aparelho diretamente com os dedos.',
@@ -214,12 +246,20 @@ export const eras: Era[] = [
       url: 'https://www.gov.br/lncc/pt-br/supercomputador-santos-dumont',
     },
     accent: '#8B5CF6',
+    timelineImage: require('../../assets/linha-do-tempo/nvidia-logo.png'),
+    timelineImageAlt: 'Logotipo da NVIDIA, fabricante da GPU H100 apresentada nesta era.',
     exhibit: {
       name: 'NVIDIA H100',
       year: '2022',
       category: 'GPU aceleradora para centros de dados e IA',
       description:
         'A NVIDIA H100 é uma GPU baseada na arquitetura Hopper, projetada para cargas de trabalho de alto desempenho, incluindo treinamento e inferência de modelos de inteligência artificial. Ela representa a especialização crescente do hardware para executar operações paralelas em grande escala.',
+      complexity: {
+        task: 'Multiplicar duas matrizes n × n',
+        order: 'Trabalho O(n³)',
+        impact: 'A GPU distribui muitas operações entre p unidades de processamento. Em um modelo ideal, o tempo pode se aproximar de O(n³/p), mas o trabalho total continua O(n³) e a memória também limita o ganho.',
+        note: 'Paralelizar pode reduzir o tempo decorrido sem reduzir a quantidade total de operações.',
+      },
       facts: [
         'A arquitetura Hopper foi anunciada pela NVIDIA em 2022.',
         'A H100 utiliza memória de alta largura de banda e recursos voltados a computação acelerada.',

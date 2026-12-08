@@ -13,11 +13,19 @@ export interface ExhibitHistoricalSource {
   url: string;
 }
 
+export interface ExhibitComplexity {
+  task: string;
+  order: string;
+  impact: string;
+  note: string;
+}
+
 export interface Exhibit {
   name: string;
   year: string;
   category: string;
   description: string;
+  complexity: ExhibitComplexity;
   facts: string[];
   image: ImageSource | number | string;
   imageAlt: string;
@@ -37,4 +45,6 @@ export interface Era {
   brazilSource: ExhibitHistoricalSource;
   accent: string;
   exhibit: Exhibit;
+  timelineImage?: ImageSource | number | string;
+  timelineImageAlt?: string;
 }

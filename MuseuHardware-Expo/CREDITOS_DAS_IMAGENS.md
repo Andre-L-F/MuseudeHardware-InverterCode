@@ -12,6 +12,11 @@ As imagens da Enigma, dos transistores, do Apple II e do iPhone são arquivos lo
 | Apple II transparente | Fonte/autoria a confirmar | Licença a confirmar | Imagem fornecida pelo grupo; `assets/images/Apple_II_tranparent_800.png` |
 | Steve Jobs apresentando o iPhone (fundo da era 4) | Fonte/autoria a confirmar | Licença a confirmar | Imagem fornecida pelo grupo; `assets/images/iphone-jobs-2007.png` |
 | iPhone de primeira geração transparente | Fonte/autoria a confirmar | Licença a confirmar | Imagem fornecida pelo grupo; fundo branco removido com edição assistida por IA; `assets/artefatos/iphone-original-pair.png` |
+| Alan Turing (card da linha do tempo) | Fonte/autoria a confirmar | Origem/licença a confirmar | Imagem fornecida pelo grupo; `assets/linha-do-tempo/alan-turing.jpg` |
+| John Bardeen (card da linha do tempo) | Fonte/autoria a confirmar | Origem/licença a confirmar | Imagem fornecida pelo grupo; `assets/linha-do-tempo/john-bardeen.jpg` |
+| Steve Jobs e Macintosh (card da linha do tempo) | Fonte/autoria a confirmar | Origem/licença a confirmar | Imagem fornecida pelo grupo; `assets/linha-do-tempo/steve-jobs-macintosh.jpg` |
+| Steve Jobs apresentando o iPhone (card da linha do tempo) | Fonte/autoria a confirmar | Origem/licença a confirmar | Imagem fornecida pelo grupo; `assets/linha-do-tempo/steve-jobs-iphone.webp` |
+| Logotipo NVIDIA (card da linha do tempo) | NVIDIA | Fonte/licença do arquivo a confirmar | Imagem fornecida pelo grupo; `assets/linha-do-tempo/nvidia-logo.png` |
 | Placa-mãe JoinData 486 DX | Tomwsulcer | CC0 1.0 | https://commons.wikimedia.org/wiki/File:JoinData_486_DX_motherboard_at_CHM.jpg |
 | NVIDIA H100 (`assets/artefatos/nvidia-h100.png`) | 极客湾Geekerwan | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:NVIDIA_H100_(极客湾Geekerwan)_001.png |
 

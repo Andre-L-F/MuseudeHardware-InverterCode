@@ -1,5 +1,23 @@
 # Histórico de versões
 
+## v5.16 — Legibilidade da exposição
+
+- Aumentados o tamanho, o peso e o contraste dos textos descritivos em todas as eras.
+- Melhorada a leitura dos textos de complexidade e do contexto brasileiro em telas compactas.
+
+## v5.15 — Retratos nos cards da linha do tempo
+
+- Adicionadas imagens específicas para os cinco cards, sem substituir as peças exibidas dentro de cada era.
+- Mantido `contain` nos cards para mostrar retratos e logotipo sem cortes em desktop e celular.
+- Incluídos textos alternativos contextualizados, sem atribuir a Enigma a Alan Turing ou o Apple II a Steve Jobs.
+
+## v5.14 — Complexidade algorítmica na exposição
+
+- Adicionada, em cada era, uma análise breve de uma tarefa e sua ordem de crescimento.
+- Explicado quando a evolução do hardware reduz o tempo de execução sem mudar a classe assintótica.
+- Incluído exemplo de busca binária e de paralelismo em GPU, com suas condições e limites.
+- Recolhidas as fontes históricas em um controle expansível para manter as referências disponíveis sem competir com o conteúdo.
+
 ## v5.13 — Ajustes mobile e exposição
 
 - Criado layout vertical para a linha do tempo abaixo do breakpoint de desktop, eliminando a rolagem lateral em celular.

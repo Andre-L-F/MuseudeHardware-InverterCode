@@ -66,6 +66,11 @@ export function SelecaoEraScreen({
               </View>
             ) : null}
           </View>
+
+          <View style={[styles.headerRight, !wide && styles.headerRightCompact]}>
+            {wide ? <Text style={styles.headerRightTop}>ACERVO CRONOLÓGICO</Text> : null}
+            <Text style={styles.headerRightBottom}>01 — 05</Text>
+          </View>
         </View>
 
         <ScrollView
@@ -112,7 +117,7 @@ export function SelecaoEraScreen({
                       <Pressable
                         accessibilityRole="button"
                         accessibilityState={{ selected }}
-                        accessibilityLabel={`Selecionar ${era.title}, ${era.periodRange}`}
+                        accessibilityLabel={`Selecionar ${era.title}, ${era.periodRange}. ${era.timelineImageAlt ?? era.exhibit.imageAlt}`}
                         onPressIn={(event) => {
                           rippleId.current += 1;
                           setRipple({ x: event.nativeEvent.pageX, y: event.nativeEvent.pageY, id: rippleId.current });
@@ -125,7 +130,12 @@ export function SelecaoEraScreen({
                           pressed && styles.milestonePressed,
                         ]}
                       >
-                        <Image source={era.exhibit.image} style={styles.milestoneImage} contentFit="contain" />
+                        <Image
+                          source={era.timelineImage ?? era.exhibit.image}
+                          style={styles.milestoneImage}
+                          contentFit="contain"
+                          accessibilityLabel={era.timelineImageAlt ?? era.exhibit.imageAlt}
+                        />
                         <View style={styles.milestoneCaption}>
                           <View style={styles.milestoneCaptionTop}>
                             <Text style={styles.milestoneIndex}>{String(index + 1).padStart(2, '0')}</Text>
@@ -173,7 +183,7 @@ export function SelecaoEraScreen({
                       <Pressable
                         accessibilityRole="button"
                         accessibilityState={{ selected }}
-                        accessibilityLabel={`Selecionar ${era.title}, ${era.periodRange}`}
+                        accessibilityLabel={`Selecionar ${era.title}, ${era.periodRange}. ${era.timelineImageAlt ?? era.exhibit.imageAlt}`}
                         onPressIn={(event) => {
                           rippleId.current += 1;
                           setRipple({ x: event.nativeEvent.pageX, y: event.nativeEvent.pageY, id: rippleId.current });
@@ -186,7 +196,12 @@ export function SelecaoEraScreen({
                           pressed && styles.milestonePressed,
                         ]}
                       >
-                        <Image source={era.exhibit.image} style={styles.mobileMilestoneImage} contentFit="contain" />
+                        <Image
+                          source={era.timelineImage ?? era.exhibit.image}
+                          style={styles.mobileMilestoneImage}
+                          contentFit="contain"
+                          accessibilityLabel={era.timelineImageAlt ?? era.exhibit.imageAlt}
+                        />
                         <View style={[styles.milestoneCaption, styles.mobileMilestoneCaption]}>
                           <View style={styles.milestoneCaptionTop}>
                             <Text style={styles.milestoneIndex}>{String(index + 1).padStart(2, '0')}</Text>
